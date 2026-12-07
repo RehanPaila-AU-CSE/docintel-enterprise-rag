@@ -1,0 +1,93 @@
+{
+  "name": "03-docintel-auto-ingest",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ingest-docintel",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e8215739-0146-43d3-8c70-17d888f99b9c",
+      "name": "Webhook",
+      "webhookId": "fdf226c4-a868-45d3-9505-023aa5205fe6"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ingest",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"file_path\": \"{{ $json.body.file_path }}\",\n  \"chunk_size\": 800,\n  \"overlap\": 150\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d744fe99-d625-4761-961e-f341a4b4d288",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "=\"{{ JSON.stringify($json) }}\"",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "7c75dcfc-f97b-4f5a-b1fb-42729e8cc087",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "fa7cf014-f087-4eb6-ad4c-4aca50c39757",
+  "meta": {
+    "instanceId": "1a0b9b63bf48977d7d31c8590e64ec9793cc39eadfc5cd079627c3faafd80588"
+  },
+  "nodeGroups": [],
+  "id": "Ncq4fGCCF7boBuBe",
+  "tags": []
+}

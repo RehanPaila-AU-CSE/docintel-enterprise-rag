@@ -1,0 +1,587 @@
+{
+  "name": "02-docintel-rag-pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ask-docintel",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -432,
+        32
+      ],
+      "id": "abfc8053-c382-4e4d-9bc0-56424f8b7781",
+      "name": "Webhook",
+      "webhookId": "0e797cfe-9b09-4131-afa8-5b6385362d88"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"question\": \"{{ $('Webhook').item.json.body.question }}\"\n\"provider\": \"ollama\"\n\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        208,
+        224
+      ],
+      "id": "9b0f51ac-1fa2-438a-bddb-645494444cee",
+      "name": "HTTP Request",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1312,
+        192
+      ],
+      "id": "1da8fc08-6ada-4477-b347-a5be5dfe65a2",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this incoming support message and classify it into strict JSON:\nMessage: \"{{ $json.body.question }}\"\n\nRules:\n- category: must be one of \"security\", \"policy\", \"technical\", or \"general\"\n- urgency: must be \"high\" (outage, breach, urgent blocker), \"medium\", or \"low\"\n- needs_rag: true if it asks about company rules, policies, guides, or technical documentation; false if it is just a greeting or casual chat.",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -272,
+        160
+      ],
+      "id": "c0f85fd0-6828-451f-a1fa-ffc38fb96972",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "gemma4:12b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        304
+      ],
+      "id": "dca6264d-c152-46af-9164-49e5165897ec",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "HvDmurfQKFo5zNB7",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"category\": \"security\",\n  \"urgency\": \"high\",\n  \"needs_rag\": true\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -128,
+        304
+      ],
+      "id": "0a2c3c9f-6430-4843-bd7c-fed4db5e468f",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.needs_rag }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    },
+                    "id": "1c0fe67f-cd8d-4c03-9678-ca4079b9ccb4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Casual"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "ec553656-9241-4a71-b602-46d5a25b4f72",
+                    "leftValue": "={{ $json.output.urgency }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Urgent"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -32,
+        -16
+      ],
+      "id": "ea692eea-b0c9-421c-bdea-102ee1a0e1ba",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"route\": \"DIRECT_CHAT\",\n  \"category\": \"{{ $('Basic LLM Chain').item.json.output.category }}\",\n  \"answer\": \"Hello! I am DocIntel AI. Ask me any question about your enterprise security policies or technical guides.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        208,
+        -80
+      ],
+      "id": "498a847a-6245-48b8-9adb-ff1b2a3926b8",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"question\": \"{{ $('Webhook').item.json.body.question }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        208,
+        48
+      ],
+      "id": "9268598a-ef21-41ef-b693-cccb53588985",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"route\": \"HIGH_URGENCY_ESCALATED\",\n  \"ticket_id\": \"{{ $('Edit Fields').item.json.ticket_id }}\",\n  \"priority\": \"P1 - IMMEDIATE HUMAN REVIEW\",\n  \"category\": \"{{ $('Edit Fields').item.json.category }}\",\n  \"rag_guidance\": \"{{ JSON.stringify($('Edit Fields').item.json.rag_guidance) }}\",\n  \"audit_file\": \"/home/node/.n8n-files/{{ $('Edit Fields').item.json.ticket_id }}.json\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1312,
+        48
+      ],
+      "id": "d6aa2734-c271-488b-8726-b421e40a9925",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a33b4b7-b7fa-40fa-b89c-f0548221ce1f",
+              "name": "ticket_id",
+              "value": "=INC-{{ $now.toMillis() }}",
+              "type": "string"
+            },
+            {
+              "id": "5c0178fb-b515-4507-a443-718edeedfe07",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "e704f783-2f6b-4477-bf6b-6fc531b80fe3",
+              "name": "category",
+              "value": "={{ $('Basic LLM Chain').item.json.output.category }}",
+              "type": "string"
+            },
+            {
+              "id": "76222211-584e-4944-80df-c4f3713d6f47",
+              "name": "question",
+              "value": "={{ $('Webhook').item.json.body.question }}",
+              "type": "string"
+            },
+            {
+              "id": "5620b2c9-6145-41bd-84ee-8d56d75d9a6a",
+              "name": "rag_guidance",
+              "value": "={{ $json.answer }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        656,
+        48
+      ],
+      "id": "63d3ff3a-8038-44c3-a262-0b7c9962dc8e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "mode": "each",
+        "options": {
+          "format": true
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        48
+      ],
+      "id": "4d18f31b-9968-4fc7-bfab-8091a9afa13b",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/home/node/.n8n-files/{{ $('Edit Fields').item.json.ticket_id }}.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1104,
+        48
+      ],
+      "id": "0acd5c2b-7084-4023-848b-beddec41bcf0",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"question\": \"{{ $('Webhook').item.json.body.question }}\",\n  \"provider\": \"gemini\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        320
+      ],
+      "id": "2fcc7ba7-9946-46ef-b9a2-225e82081a6d",
+      "name": "HTTP Request (Gemini Fallback)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cc01b1f8-9f30-48c3-96f1-b134ba30d1d2",
+              "leftValue": "={{ $json.sources[0].similarity_score }}",
+              "rightValue": 0.45,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "611cd831-3b57-44c2-bc2e-8ff89d50c6be",
+              "leftValue": "={{ $json.answer.toLowerCase() }}",
+              "rightValue": "cannot find that information",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        656,
+        208
+      ],
+      "id": "7aa99074-230e-400c-8a00-959df996bddc",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"route\": \"LOW_CONFIDENCE_BLOCKED\",\n  \"confidence_score\": \"{{ $json.sources[0]?.similarity_score ?? 0 }}\",\n  \"message\": \"No matching policy found in the knowledge base (confidence below 0.45 threshold). Escalating to human support.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1312,
+        336
+      ],
+      "id": "da42898d-8ec9-460f-a186-a4a31095fb04",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -224,
+        464
+      ],
+      "id": "9679aaa0-b45b-4616-86c2-f071b2582dc5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PIgr2tAk5bqqRVS2",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request (Gemini Fallback)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request (Gemini Fallback)": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "97b2c57e-dcea-420c-bcf5-5c92b4e77979",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1a0b9b63bf48977d7d31c8590e64ec9793cc39eadfc5cd079627c3faafd80588"
+  },
+  "nodeGroups": [],
+  "id": "ydg1w2nEkkhCFuuD",
+  "tags": []
+}

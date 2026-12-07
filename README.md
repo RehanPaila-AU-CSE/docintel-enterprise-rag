@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.35+-FF4B4B.svg)](https://streamlit.io)
 [![ChromaDB](https://img.shields.io/badge/ChromaDB-0.5+-orange.svg)](https://www.trychroma.com)
-[![Google GenAI SDK](https://img.shields.io/badge/Google%20GenAI-2.5%20Flash-4285F4.svg)](https://aistudio.google.com/)
+[![Google GenAI SDK](https://img.shields.io/badge/Google%20GenAI-3.8%20Flash-4285F4.svg)](https://aistudio.google.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A portfolio-grade Retrieval-Augmented Generation (RAG) application demonstrating production data ingestion, chunking trade-offs, vector similarity search, context grounding safeguards, and exact page-level citations.
@@ -16,16 +16,16 @@ A portfolio-grade Retrieval-Augmented Generation (RAG) application demonstrating
 flowchart TD
     UserDoc[User Uploads PDF] --> Extract[Text Extraction pypdf]
     Extract --> Chunk[Sliding Window Chunking\nConfigurable Size & Overlap]
-    Chunk --> EmbedDoc[Gemini text-embedding-004\ntask_type: RETRIEVAL_DOCUMENT]
+    Chunk --> EmbedDoc[Gemini gemini-embedding-001\ntask_type: RETRIEVAL_DOCUMENT]
     EmbedDoc --> Chroma[(ChromaDB Persistent Store)]
     
-    UserQuery[User Query] --> EmbedQuery[Gemini text-embedding-004\ntask_type: RETRIEVAL_QUERY]
+    UserQuery[User Query] --> EmbedQuery[Gemini gemini-embedding-001\ntask_type: RETRIEVAL_QUERY]
     EmbedQuery --> VectorSearch[ChromaDB Cosine Similarity Search Top-K]
     Chroma --> VectorSearch
     VectorSearch --> Context[Retrieved Chunks + Page Metadata]
     Context --> GroundingPrompt[Strict Grounding Prompt]
     UserQuery --> GroundingPrompt
-    GroundingPrompt --> GeminiGen[Gemini 2.5 Flash Generation]
+    GroundingPrompt --> GeminiGen[Gemini 3.8 Flash Generation]
     GeminiGen --> UI[Streamlit UI: Answer + Citations + Chunk Inspector]
 ```
 
@@ -33,7 +33,12 @@ flowchart TD
 
 ## 💡 Key Engineering Highlights
 
-### 1. Sliding Window Chunking & Provenance
+### 1. Hybrid Architecture (Cloud + Local Offline)
+- **Local Ollama Mode:** $0 cost, unlimited rate limits, and 100% offline privacy using `nomic-embed-text` (768d) and `gemma4:12b`.
+- **Cloud Gemini Mode:** High-scale processing using `gemini-embedding-001` (3072d) and `gemini-3.8-flash` / `gemma-4-26b-a4b-it`.
+- **ChromaDB Namespace Isolation:** Separate collections (`docintel_local` vs `pdf_knowledge_base`) prevent dimension mixing.
+
+### 2. Sliding Window Chunking & Provenance
 - Rather than naive fixed-character splitting, the chunker maintains an overlapping window (`chunk_size=800`, `overlap=150`) to preserve phrase integrity across window boundaries.
 - Every chunk retains metadata tracking: `filename`, `page`, `chunk_index`, and character count.
 
@@ -47,7 +52,7 @@ Utilizes the official Google GenAI SDK (`google-genai`) with semantic task disti
 - Employs **Cosine Distance** to rank retrieved passages and present human-interpretable similarity percentages (e.g. `92.4% match`).
 
 ### 4. Hallucination Safeguards & Source Grounding
-- Uses a strict system prompt instructing **Gemini 2.5 Flash** to answer exclusively from the provided context.
+- Uses a strict system prompt instructing **Gemini 3.8 Flash** to answer exclusively from the provided context.
 - Explicit fallback mechanism: If facts are not grounded in the retrieved text, the model returns:
   `"I cannot find that information in the provided document."`
 - Cites exact document pages and chunk indices for every response.

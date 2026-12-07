@@ -1,0 +1,5 @@
+{
+  "provider": "gemini",
+  "cloud_model": "gemini-3.5-flash",
+  "local_model": "gemma4:12b"
+}

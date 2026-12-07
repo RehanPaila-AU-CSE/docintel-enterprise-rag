@@ -1,0 +1,787 @@
+[
+  {
+    "id": "4a9591e4",
+    "timestamp": "2026-12-07 17:59:23",
+    "question": "What is the encryption standard at rest?",
+    "answer": "Based on the provided document, all persistent data stores (including relational databases, vector embeddings, and object storage buckets) must utilize **AES-256 encryption at rest** [uploaded_document.pdf, Page 1].",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "sources": [
+      {
+        "filename": "uploaded_document.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6737,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "uploaded_document.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6665,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "uploaded_document.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.5996,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      }
+    ]
+  },
+  {
+    "id": "1c4004b7",
+    "timestamp": "2026-12-07 17:40:03",
+    "question": "What is the encryption standard at rest?",
+    "answer": "Based on the provided context, the encryption standard at rest requires all persistent data stores (including relational databases, vector embeddings, and object storage buckets) to utilize **AES-256 encryption** [Page 1].",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "sources": [
+      {
+        "filename": "uploaded_document.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6737,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "uploaded_document.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6665,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "uploaded_document.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.5996,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      }
+    ]
+  },
+  {
+    "id": "c40363be",
+    "timestamp": "2026-12-01 17:32:49",
+    "question": "What is our company policy on Bring Your Own Device (BYOD) mobile MDM enrollment?",
+    "answer": "I cannot find that information in the provided document.",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6184,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.5851,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.5782,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      }
+    ]
+  },
+  {
+    "id": "b523661f",
+    "timestamp": "2026-12-01 17:30:01",
+    "question": "What is our company policy on Bring Your Own Device (BYOD) mobile MDM enrollment?",
+    "answer": "I cannot find that information in the provided document.",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6184,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.5851,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.5782,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      }
+    ]
+  },
+  {
+    "id": "157fe732",
+    "timestamp": "2026-12-01 16:53:25",
+    "question": "What is our company policy on Bring Your Own Device (BYOD) mobile MDM enrollment?",
+    "answer": "I cannot find that information in the provided document.",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6184,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.5851,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.5782,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      }
+    ]
+  },
+  {
+    "id": "e5001253",
+    "timestamp": "2026-12-01 16:51:04",
+    "question": "What is the encryption standard at rest?",
+    "answer": "All persistent data stores, including relational databases, vector embeddings, and object storage buckets, must utilize AES-256 encryption at rest.\n\nSource: sample_enterprise_policy.pdf, Page 1 (Chunk 1)",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6164,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      }
+    ]
+  },
+  {
+    "id": "7c59e5c4",
+    "timestamp": "2026-12-01 15:47:01",
+    "question": "URGENT: Production database encryption key expired, what is the rotation policy?",
+    "answer": "Keys must be rotated every 90 days using an enterprise Key Management Service (KMS). [Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6832,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.6469,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6226,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "42bdceda",
+    "timestamp": "2026-12-01 15:33:11",
+    "question": "URGENT: Production database encryption key expired, what is the rotation policy?",
+    "answer": "Keys must be rotated every 90 days using an enterprise Key Management Service (KMS). (Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1))",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6832,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.6469,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6226,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "8d9100e7",
+    "timestamp": "2026-12-01 15:15:27",
+    "question": "URGENT: Production database encryption key expired, what is the rotation policy?",
+    "answer": "Keys must be rotated every 90 days using an enterprise Key Management Service (KMS).\n\n(Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1))",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6832,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.6469,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6226,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "3058ed27",
+    "timestamp": "2026-12-01 14:35:04",
+    "question": "URGENT: Production database encryption key expired, what is the rotation policy?",
+    "answer": "Keys must be rotated every 90 days using an enterprise Key Management Service (KMS).\n\nSource: [sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6832,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.6469,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6226,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "5ac57465",
+    "timestamp": "2026-12-01 14:29:50",
+    "question": "URGENT: Production database encryption key expired, what is the rotation policy?",
+    "answer": "Keys must be rotated every 90 days using an enterprise Key Management Service (KMS).\n\nSource: [Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6832,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.6469,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6226,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "8b25c160",
+    "timestamp": "2026-12-01 14:25:19",
+    "question": "URGENT: Production database encryption key expired, what is the rotation policy?",
+    "answer": "Keys must be rotated every 90 days using an enterprise Key Management Service (KMS).\n\n[Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6832,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.6469,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6226,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "4a8bf55f",
+    "timestamp": "2026-12-01 14:23:07",
+    "question": "What are the data retention rules?",
+    "answer": "Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary files must be purged from staging volumes immediately following vector chunking and indexing. Indexed vector embeddings and chunk metadata must be automatically decommissioned after 30 days of inactivity unless an explicit legal hold or enterprise archival policy applies. Cryptographic shredding with DoD 5220.22-M wiping standards is required for decommissioned NVMe storage drives. (Source: sample_enterprise_policy.pdf, Page 3 (Chunk 5))",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.7241,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6459,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6363,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "0f4d8ee9",
+    "timestamp": "2026-12-01 14:19:12",
+    "question": "URGENT: Production database encryption key expired, what is the rotation policy?",
+    "answer": "Keys must be rotated every 90 days using an enterprise Key Management Service (KMS).\n\n[Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6832,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.6469,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6226,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "6494678d",
+    "timestamp": "2026-12-01 14:07:48",
+    "question": "URGENT: Our production database encryption key expired, what is the rotation policy?",
+    "answer": "Keys must be rotated every 90 days using an enterprise Key Management Service (KMS). (Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1))",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6951,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 3,
+        "chunk_index": 4,
+        "similarity_score": 0.6471,
+        "text": "5. Data Retention, Archival, and Disposal Customer uploaded documentation processed by Retrieval-Augmented Generation (RAG) pipelines must adhere to strict ephemeral lifecycle rules. Raw temporary fil..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6326,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  },
+  {
+    "id": "8ee20abb",
+    "timestamp": "2026-11-29 17:00:27",
+    "question": "What is the encryption standard at rest?",
+    "answer": "All persistent data stores, including relational databases, vector embeddings, and object storage buckets, must utilize AES-256 encryption at rest. (Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1))",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6164,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      }
+    ]
+  },
+  {
+    "id": "1a04510c",
+    "timestamp": "2026-11-29 16:59:51",
+    "question": "What is the encryption standard at rest?",
+    "answer": "Based on the provided document, all persistent data stores (including relational databases, vector embeddings, and object storage buckets) must utilize **AES-256 encryption** at rest (Page 1).",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6164,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      }
+    ]
+  },
+  {
+    "id": "fb17bbae",
+    "timestamp": "2026-11-29 16:54:33",
+    "question": "What is the encryption standard at rest?",
+    "answer": "All persistent data stores, including relational databases, vector embeddings, and object storage buckets, must utilize AES-256 encryption at rest.\n\n[Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6164,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      }
+    ]
+  },
+  {
+    "id": "f491477e",
+    "timestamp": "2026-11-29 16:54:16",
+    "question": "What is the encryption standard at rest?",
+    "answer": "The encryption standard at rest is **AES-256** for all persistent data stores, including relational databases, vector embeddings, and object storage buckets [sample_enterprise_policy.pdf, Page 1].",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6164,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      }
+    ]
+  },
+  {
+    "id": "9d65ce9b",
+    "timestamp": "2026-11-29 16:53:52",
+    "question": "What is the encryption standard at rest?",
+    "answer": "All persistent data stores, including relational databases, vector embeddings, and object storage buckets, must utilize AES-256 encryption at rest.\n\nSource: [Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6164,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      }
+    ]
+  },
+  {
+    "id": "fe27bc99",
+    "timestamp": "2026-11-29 16:48:05",
+    "question": "What is the encryption standard at rest?",
+    "answer": "All persistent data stores, including relational databases, vector embeddings, and object storage buckets, must utilize AES-256 encryption at rest.\n\nSource: [Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6164,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      }
+    ]
+  },
+  {
+    "id": "f5aab08c",
+    "timestamp": "2026-11-29 16:42:49",
+    "question": "what is the github link in the pdf",
+    "answer": "Based on the provided context, the GitHub links mentioned are:\n\n* `github.com/lemomo-ai/lemo-opuscar` [Page 2]\n* `https:-/github.com/lemomo-ai/lemo- opuscar.git` [Page 2]",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "sources": [
+      {
+        "filename": "Antigravity-Video-Free-Guide.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.571,
+        "text": "(Mac: Apple Silicon or Intel; Windows; Linux). 3 Install it, open it and sign in with Google. 4 Open an empty folder, for example my-videos. Your videos are saved here. Pick the model: Gemini 3.8 Flas..."
+      },
+      {
+        "filename": "Antigravity-Video-Free-Guide.pdf",
+        "page": 2,
+        "chunk_index": 3,
+        "similarity_score": 0.5652,
+        "text": "failed. While it runs 1 Keep about 10 GB free and stay on good Wi-Fi. 2 When it asks to run a command, read it and click allow. 3 It can take a while. Let it finish. If something failed Fix everything..."
+      },
+      {
+        "filename": "Antigravity-Video-Free-Guide.pdf",
+        "page": 3,
+        "chunk_index": 5,
+        "similarity_score": 0.555,
+        "text": "rs, how words appear, background. Or name a Lemo-Opuscar style. Make it 16:9 or a different length Change 9:16 to 16:9 for YouTube. Keep the first one short, 10–30 seconds, so it renders fast and save..."
+      }
+    ]
+  },
+  {
+    "id": "0277036e",
+    "timestamp": "2026-11-29 16:41:08",
+    "question": "What is the encryption standard at rest?",
+    "answer": "All persistent data stores, including relational databases, vector embeddings, and object storage buckets, must utilize AES-256 encryption at rest. [Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 2,
+        "chunk_index": 2,
+        "similarity_score": 0.6164,
+        "text": "3. Identity, Authentication, and Access Control (IAM) Zero Trust Architecture (ZTA) principles apply to all internal engineering tools and staging portals. All employees and contractors must authentic..."
+      }
+    ]
+  },
+  {
+    "id": "1d56caa0",
+    "timestamp": "2026-11-29 16:30:10",
+    "question": "what is the github link in the pdf",
+    "answer": "The GitHub link in the document is github.com/lemomo-ai/lemo-opuscar.\n\nSource: [Source: Antigravity-Video-Free-Guide.pdf, Page 2 (Chunk 4)]",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "Antigravity-Video-Free-Guide.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.571,
+        "text": "(Mac: Apple Silicon or Intel; Windows; Linux). 3 Install it, open it and sign in with Google. 4 Open an empty folder, for example my-videos. Your videos are saved here. Pick the model: Gemini 3.8 Flas..."
+      },
+      {
+        "filename": "Antigravity-Video-Free-Guide.pdf",
+        "page": 2,
+        "chunk_index": 3,
+        "similarity_score": 0.5652,
+        "text": "failed. While it runs 1 Keep about 10 GB free and stay on good Wi-Fi. 2 When it asks to run a command, read it and click allow. 3 It can take a while. Let it finish. If something failed Fix everything..."
+      }
+    ]
+  },
+  {
+    "id": "42490b2f",
+    "timestamp": "2026-11-29 16:25:05",
+    "question": "what is the github link in the pdf",
+    "answer": "The github link in the pdf is github.com/lemomo-ai/lemo-opuscar.\n\n(Source: Antigravity-Video-Free-Guide.pdf, Page 2 (Chunk 4))",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "Antigravity-Video-Free-Guide.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.571,
+        "text": "(Mac: Apple Silicon or Intel; Windows; Linux). 3 Install it, open it and sign in with Google. 4 Open an empty folder, for example my-videos. Your videos are saved here. Pick the model: Gemini 3.8 Flas..."
+      },
+      {
+        "filename": "Antigravity-Video-Free-Guide.pdf",
+        "page": 2,
+        "chunk_index": 3,
+        "similarity_score": 0.5652,
+        "text": "failed. While it runs 1 Keep about 10 GB free and stay on good Wi-Fi. 2 When it asks to run a command, read it and click allow. 3 It can take a while. Let it finish. If something failed Fix everything..."
+      }
+    ]
+  },
+  {
+    "id": "29fe7b12",
+    "timestamp": "2026-11-29 16:21:34",
+    "question": "What is the encryption standard at rest?",
+    "answer": "All persistent data stores, including relational databases, vector embeddings, and object storage buckets, must utilize AES-256 encryption at rest (Source: sample_enterprise_policy.pdf, Page 1 (Chunk 1)).",
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "sources": [
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 0,
+        "similarity_score": 0.6977,
+        "text": "Enterprise Cloud Security & Data Governance Policy Document Version: 4.2 | Classification: Confidential | Effective Date: Q1 2026 1. Purpose and Scope This document establishes mandatory architectural..."
+      },
+      {
+        "filename": "sample_enterprise_policy.pdf",
+        "page": 1,
+        "chunk_index": 1,
+        "similarity_score": 0.6482,
+        "text": "ng an enterprise Key Management Service (KMS). Data in transit across public networks or between microservice VPCs must mandate TLS 1.3 encryption. Legacy protocols such as TLS 1.0, TLS 1.1, and SSLv3..."
+      }
+    ]
+  }
+]
