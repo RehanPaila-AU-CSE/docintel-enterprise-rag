@@ -1,81 +1,95 @@
-# DocIntel AI — Enterprise Document Intelligence Assistant (RAG)
+# DocIntel AI — Enterprise Document Intelligence & Agentic Triage System
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.35+-FF4B4B.svg)](https://streamlit.io)
 [![ChromaDB](https://img.shields.io/badge/ChromaDB-0.5+-orange.svg)](https://www.trychroma.com)
-[![Google GenAI SDK](https://img.shields.io/badge/Google%20GenAI-3.8%20Flash-4285F4.svg)](https://aistudio.google.com/)
+[![n8n Orchestration](https://img.shields.io/badge/n8n-Agentic%20Workflows-EA4B71.svg)](https://n8n.io)
+[![Google GenAI SDK](https://img.shields.io/badge/Google%20GenAI-Gemini%203.5%20Flash-4285F4.svg)](https://aistudio.google.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A portfolio-grade Retrieval-Augmented Generation (RAG) application demonstrating production data ingestion, chunking trade-offs, vector similarity search, context grounding safeguards, and exact page-level citations.
+A production-grade **Retrieval-Augmented Generation (RAG) and Agentic Workflow Orchestration** platform built with **FastAPI, ChromaDB, Streamlit, and n8n**. It combines hybrid local/cloud inference (Ollama + Google Gemini), unified `768d` vector storage, automated intent & urgency triage, P1 incident ticket escalation, and anti-hallucination confidence gating.
 
 ---
 
-## 🏛️ Architecture Overview
+## 🏛️ System Architecture
 
 ```mermaid
 flowchart TD
-    UserDoc[User Uploads PDF] --> Extract[Text Extraction pypdf]
-    Extract --> Chunk[Sliding Window Chunking\nConfigurable Size & Overlap]
-    Chunk --> EmbedDoc[Gemini gemini-embedding-001\ntask_type: RETRIEVAL_DOCUMENT]
-    EmbedDoc --> Chroma[(ChromaDB Persistent Store)]
-    
-    UserQuery[User Query] --> EmbedQuery[Gemini gemini-embedding-001\ntask_type: RETRIEVAL_QUERY]
-    EmbedQuery --> VectorSearch[ChromaDB Cosine Similarity Search Top-K]
-    Chroma --> VectorSearch
-    VectorSearch --> Context[Retrieved Chunks + Page Metadata]
-    Context --> GroundingPrompt[Strict Grounding Prompt]
-    UserQuery --> GroundingPrompt
-    GroundingPrompt --> GeminiGen[Gemini 3.8 Flash Generation]
-    GeminiGen --> UI[Streamlit UI: Answer + Citations + Chunk Inspector]
+    Client["Client / Slack / Portal / cURL"] -->|"POST /webhook/ask-docintel"| WH["n8n Query Webhook"]
+    Admin["Admin / Drive Trigger"] -->|"POST /webhook/ingest-docintel"| WH2["n8n Auto-Ingest Webhook"]
+    WH2 -->|"POST /ingest"| FastAPI["FastAPI REST Backend (:8000)"]
+
+    WH --> Classifier["Basic LLM Chain\n(Ollama Primary → Gemini Cloud Failover)"]
+    Classifier --> Router{"Switch Router"}
+
+    Router -->|"Casual Greeting\n(needs_rag = false)"| Direct["Respond: Direct Chat"]
+    Router -->|"Urgent P1\n(urgency = high)"| UrgentRAG["POST /ask (RAG)"] --> Ticket["Format & Write JSON Ticket to Disk"] --> Escalate["Respond: HIGH_URGENCY_ESCALATED"]
+    Router -->|"Policy Query\n(needs_rag = true)"| PrimaryRAG["POST /ask (Ollama Local)"]
+
+    PrimaryRAG -->|"Success"| Gate{"Confidence Gate\n(score >= 0.45)"}
+    PrimaryRAG -->|"Error / Offline"| FailoverRAG["POST /ask (Gemini Cloud Failover)"] --> Gate
+
+    Gate -->|"Verified"| Verified["Respond: Cited Answer + Provenance"]
+    Gate -->|"Low Confidence"| Blocked["Respond: LOW_CONFIDENCE_BLOCKED"]
+
+    PrimaryRAG <--> FastAPI
+    FailoverRAG <--> FastAPI
+    UrgentRAG <--> FastAPI
+    UI["Streamlit Dashboard (:8501)"] <--> FastAPI
+    FastAPI <--> Chroma[("ChromaDB\n(Unified docintel_db 768d)")]
 ```
 
 ---
 
 ## 💡 Key Engineering Highlights
 
-### 1. Hybrid Architecture (Cloud + Local Offline)
-- **Local Ollama Mode:** $0 cost, unlimited rate limits, and 100% offline privacy using `nomic-embed-text` (768d) and `gemma4:12b`.
-- **Cloud Gemini Mode:** High-scale processing using `gemini-embedding-001` (3072d) and `gemini-3.8-flash` / `gemma-4-26b-a4b-it`.
-- **ChromaDB Namespace Isolation:** Separate collections (`docintel_local` vs `pdf_knowledge_base`) prevent dimension mixing.
+### 1. Hybrid Local + Cloud Resilience (Zero-Ollama Cloud Failover)
 
-### 2. Sliding Window Chunking & Provenance
-- Rather than naive fixed-character splitting, the chunker maintains an overlapping window (`chunk_size=800`, `overlap=150`) to preserve phrase integrity across window boundaries.
-- Every chunk retains metadata tracking: `filename`, `page`, `chunk_index`, and character count.
+* **Local Ollama Mode:** $0 cost, unlimited local execution, and offline privacy using `nomic-embed-text` (`768d`) and local LLMs.
+* **Cloud Gemini Failover:** Automatically falls back to Google Gemini (`gemini-embedding-001` with `output_dimensionality=768` + `gemini-3.5-flash`) across both **n8n routing** and **FastAPI retrieval** whenever local Ollama is offline or deployed to a cloud server.
+* **Unified Single Vector Database (`docintel_db`):** Standardizes both local and cloud embeddings at `768` dimensions so documents indexed locally or in the cloud share a single searchable ChromaDB collection.
 
-### 2. Dual-Embedding Task Types
-Utilizes the official Google GenAI SDK (`google-genai`) with semantic task distinction:
-- **`RETRIEVAL_DOCUMENT`**: Formulates passage representations optimized for passive indexing.
-- **`RETRIEVAL_QUERY`**: Asymmetric embedding fine-tuned to map user interrogatives into the same latent vector space.
+### 2. Multi-Layer Agentic Orchestration (`n8n_workflows/`)
 
-### 3. Vector Similarity with ChromaDB
-- Local serverless persistent vector database using HNSW indexing.
-- Employs **Cosine Distance** to rank retrieved passages and present human-interpretable similarity percentages (e.g. `92.4% match`).
+* **`02-docintel-rag-pipeline.json` (Triage & Q&A Pipeline):**
+  * **Structured Intent & Urgency Classification:** Uses a `Basic LLM Chain` with `Structured Output Parser` (`category`, `urgency`, `needs_rag`) and automatic Ollama -> Gemini model failover.
+  * **4-Path Intelligent Routing:**
+    1. *Casual Chat:* Answers greetings directly without triggering vector search.
+    2. *P1 Urgent Escalation:* Queries policy context, generates a timestamped `INC-...` audit JSON file on disk, and returns an escalation payload.
+    3. *Standard RAG + Cloud Failover:* Queries Ollama first, fails over to Gemini if local inference fails, and verifies cosine similarity (`>= 0.45`).
+    4. *Anti-Hallucination Guard:* Blocks low-confidence or ungrounded responses instead of fabricating answers.
+* **`03-docintel-auto-ingest.json` (Decoupled Ingestion Pipeline):**
+  * Exposes `/webhook/ingest-docintel` to automate PDF extraction, sliding-window chunking, and vector indexing into `docintel_db` without interrupting live Q&A traffic.
 
-### 4. Hallucination Safeguards & Source Grounding
-- Uses a strict system prompt instructing **Gemini 3.8 Flash** to answer exclusively from the provided context.
-- Explicit fallback mechanism: If facts are not grounded in the retrieved text, the model returns:
-  `"I cannot find that information in the provided document."`
-- Cites exact document pages and chunk indices for every response.
+### 3. Sliding Window Chunking, Provenance & Hallucination Controls
+
+* Overlapping text chunking (`chunk_size=800`, `overlap=150`) preserves semantic context across page boundaries with `filename`, `page`, `chunk_index`, and cosine `similarity_score` metadata.
+* Strict grounding system prompt ensures answers rely strictly on retrieved document passages with exact page citations.
 
 ---
 
 ## 📁 Repository Structure
 
-```
+```text
 .
-├── app.py                      # Streamlit UI & interaction layer
+├── api.py                        # FastAPI REST backend (/ask, /ingest, /documents, /health)
+├── app.py                        # Streamlit interactive dashboard & chunk provenance inspector
 ├── core/
 │   ├── __init__.py
-│   └── rag_engine.py          # RAG orchestration: extraction, chunking, embeddings, ChromaDB, generation
+│   └── rag_engine.py             # Hybrid Ollama/Gemini embeddings, ChromaDB store, grounded generation
+├── n8n_workflows/
+│   ├── 02-docintel-rag-pipeline.json  # 4-path triage, failover, P1 ticketing & confidence gate workflow
+│   └── 03-docintel-auto-ingest.json   # Webhook-triggered PDF chunking & ChromaDB ingestion workflow
 ├── scripts/
-│   └── generate_sample_pdf.py  # Multi-page enterprise security policy PDF generator
+│   └── generate_sample_pdf.py    # Multi-page enterprise security policy PDF generator
 ├── tests/
-│   ├── conftest.py            # Test discovery and path resolution
-│   └── test_rag.py            # Unit tests for chunking, edge cases, and extraction
-├── sample_enterprise_policy.pdf # Pre-built 3-page test document
-├── requirements.txt            # Production dependencies
-├── .env.example                # Sample environment file
-└── README.md                   # Technical documentation
+│   ├── conftest.py               # Test discovery and path resolution
+│   └── test_rag.py               # Unit tests for chunking, edge cases, and extraction
+├── sample_enterprise_policy.pdf  # Pre-built 3-page enterprise security policy document
+├── requirements.txt              # Python dependencies
+├── .env.example                  # Environment variable template
+└── README.md                     # Technical documentation
 ```
 
 ---
@@ -85,73 +99,53 @@ Utilizes the official Google GenAI SDK (`google-genai`) with semantic task disti
 ### 1. Clone & Set Up Virtual Environment
 
 ```bash
-git clone https://github.com/<your-username>/rag-document-assistant.git
-cd rag-document-assistant
+git clone https://github.com/RehanPaila-AU-CSE/docintel-enterprise-rag.git
+cd docintel-enterprise-rag
 
-# Create and activate virtual environment
 python3 -m venv venv
-source venv/bin/activate    # On Windows: venv\Scripts\activate
-
-# Install dependencies
+source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Configure API Credentials
-
-Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/).
-
-You can either:
-- Create a `.env` file:
-  ```bash
-  cp .env.example .env
-  # Add: GEMINI_API_KEY=your_actual_key
-  ```
-- Or enter your key interactively in the Streamlit sidebar.
-
-### 3. Generate Sample PDF (Optional)
+### 2. Configure Credentials
 
 ```bash
-python scripts/generate_sample_pdf.py
+cp .env.example .env
+# Add your Google AI Studio key:
+# GEMINI_API_KEY=your_actual_key
 ```
-*(A pre-generated `sample_enterprise_policy.pdf` is already provided in the repository).*
 
-### 4. Run the Application
+### 3. Start FastAPI Backend & Streamlit UI
 
 ```bash
+# Terminal 1: Start FastAPI RAG Server
+uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+
+# Terminal 2: Start Streamlit Dashboard
 streamlit run app.py
 ```
-Open [http://localhost:8501](http://localhost:8501) in your browser.
+
+### 4. Import & Activate n8n Workflows
+
+1. Start n8n (e.g., via Docker on `http://localhost:5678`).
+2. Import both JSON files from `n8n_workflows/` (`02-docintel-rag-pipeline.json` and `03-docintel-auto-ingest.json`), attach your Google Gemini credential, and click **Publish**.
+3. Test the live production webhooks:
+```bash
+# Auto-Ingest Webhook
+curl -s -X POST http://localhost:5678/webhook/ingest-docintel \
+  -H "Content-Type: application/json" \
+  -d '{"file_path": "/Users/rehan/Documents/RAG/sample_enterprise_policy.pdf"}'
+
+# Query & Triage Webhook
+curl -s -X POST http://localhost:5678/webhook/ask-docintel \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is the encryption standard at rest?"}'
+```
 
 ---
 
 ## 🧪 Running Automated Tests
 
-Run the test suite to verify extraction, chunking bounds, and metadata mapping:
-
 ```bash
 pytest tests/ -v
 ```
-
----
-
-## ☁️ Free Cloud Deployment (Streamlit Community Cloud)
-
-Deploy your application live for tech recruiters in under 3 minutes:
-
-1. **Commit your code to GitHub**:
-   ```bash
-   git add .
-   git commit -m "feat: complete enterprise RAG assistant"
-   git remote add origin https://github.com/<your-username>/rag-doc-assistant.git
-   git branch -M main
-   git push -u origin main
-   ```
-
-2. **Deploy on Streamlit**:
-   - Go to [share.streamlit.io](https://share.streamlit.io/) and log in with GitHub.
-   - Click **New app** $\rightarrow$ select your repository, branch (`main`), and file (`app.py`).
-   - Click **Advanced settings** $\rightarrow$ **Secrets**, and add:
-     ```toml
-     GEMINI_API_KEY = "your-google-ai-studio-api-key"
-     ```
-   - Click **Deploy**!
